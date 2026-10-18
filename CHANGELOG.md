@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+### Changed
+
+- Licensed under the Apache License 2.0 (`Apache-2.0`); it was MIT.
+
 ### Added
 
 - Initial release: `Scry.Engine.Neo4j` -- a real `Scry.Core.EngineBehaviour` implementation over Neo4j, via `boltx`. Replaces `scry_graph`'s own reference implementation (`Scry.Graph.Executor`, a naive recursive-DFS path enumerator over an in-memory graph) with genuine `SHORTEST`/variable-length-relationship-pattern execution against a real graph database -- the graph kind's first real adapter, closing the one kind with zero real-backend validation up to this point. Like `scry_search`/`scry_logic` (replaced by `scry_engine_redisearch`/`scry_engine_elasticsearch`/`scry_engine_episteme`), `graph` has no separate engine tier in its own reference form, so this package implements `Scry.Core.EngineBehaviour` directly too, translating `VIA` into a real Cypher traversal (`Scry.Engine.Neo4j.Cypher`) rather than calling `Scry.Graph.Executor` at all.
